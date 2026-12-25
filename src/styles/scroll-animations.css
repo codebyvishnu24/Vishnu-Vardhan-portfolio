@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Advanced Apple-Inspired Scroll Choreography & Interactive Depth
+   ========================================================================== */
+
+:root {
+  --scroll-y: 0;
+  --scroll-progress: 0;
+  --hero-exit: 0;
+}
+
+#main-content {
+  overflow-x: clip;
+}
+
+/* 1. Glowing Scroll Progress Rail */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 160;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #2997ff 0%, #64d2ff 55%, #a78bfa 100%);
+  box-shadow: 0 0 12px rgba(41, 151, 255, 0.75);
+  will-change: transform;
+}
+
+/* 2. Multi-Layer Ambient Parallax Orbs */
+.ambient-orb--one {
+  transform: translate3d(-50%, calc(var(--scroll-y) * 0.16px), 0)
+    scale(calc(1 + var(--scroll-progress) * 0.12));
+  will-change: transform;
+}
+
+.ambient-orb--two {
+  transform: translate3d(
+    calc(var(--scroll-progress) * -60px),
+    calc(var(--scroll-y) * -0.12px),
+    0
+  );
+  will-change: transform;
+}
+
+.ambient-orb--three {
+  transform: translate3d(
+    calc(var(--scroll-progress) * 55px),
+    calc(var(--scroll-y) * -0.08px),
+    0
+  );
+  will-change: transform;
+}
+
+/* 3. Hero Scroll-Linked Keynote Parallax Exit */
+.hero-content {
+  transform: translate3d(0, calc(var(--hero-exit) * -54px), 0);
+  opacity: calc(1 - var(--hero-exit) * 0.92);
+  will-change: transform, opacity;
+}
+
+.hero-portrait-wrap {
+  transform: translate3d(0, calc(var(--hero-exit) * -86px), 0)
+    scale(calc(1 - var(--hero-exit) * 0.055));
+  opacity: calc(1 - var(--hero-exit) * 0.78);
+  will-change: transform, opacity;
+}
+
+.scroll-cue {
+  opacity: calc(1 - var(--hero-exit) * 3.2);
+  transform: translate3d(0, calc(var(--hero-exit) * 24px), 0);
+}
+
+/* Subtle floating bounce on Scroll arrow */
+.scroll-cue-btn svg {
+  animation: cue-float 2.2s ease-in-out infinite;
+}
+
+@keyframes cue-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* 4. Upgraded Reveal Variants (GPU-composited Apple easing) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 38px, 0) scale(0.975);
+  filter: blur(5px);
+  transition:
+    opacity 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 880ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 760ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal--slide-left {
+  transform: translate3d(-44px, 16px, 0) scale(0.97);
+}
+
+.reveal--slide-right {
+  transform: translate3d(44px, 16px, 0) scale(0.97);
+}
+
+.reveal--scale-in {
+  transform: translate3d(0, 30px, 0) scale(0.925);
+  filter: blur(7px);
+}
+
+/* Editorial wipe-up curtain on inner children so IntersectionObserver always sees the outer box */
+.reveal--clip {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: none;
+}
+
+.reveal--clip > * {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  clip-path: inset(0 0 100% 0);
+  transition:
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 860ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 880ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, clip-path;
+}
+
+.reveal--clip > *:nth-child(2) {
+  transition-delay: 90ms;
+}
+
+.reveal--clip > *:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.reveal--clip.is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(-10% -10% -15% -10%);
+}
+
+.reveal--divider {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: center center;
+  filter: none;
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 920ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  clip-path: inset(0 0 0 0);
+}
+
+.reveal--divider.is-visible {
+  transform: scaleX(1);
+}
+
+/* Staggered child reveals inside visible containers */
+.stagger-grid > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.97);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible .stagger-grid > *,
+.stagger-grid.is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.stagger-grid > *:nth-child(1) { transition-delay: 80ms; }
+.stagger-grid > *:nth-child(2) { transition-delay: 160ms; }
+.stagger-grid > *:nth-child(3) { transition-delay: 240ms; }
+.stagger-grid > *:nth-child(4) { transition-delay: 320ms; }
+.stagger-grid > *:nth-child(5) { transition-delay: 400ms; }
+
+/* 5. Scroll-Linked Fanned Phone Parallax Spread */
+.phone-stage {
+  --fan-p: 0;
+}
+
+.phone-frame--center {
+  transform: translate3d(0, calc(var(--fan-p) * -18px), 0);
+}
+
+.phone-frame--left {
+  transform: translate3d(
+      calc(var(--fan-p) * -14px),
+      calc(6px + var(--fan-p) * 14px),
+      0
+    )
+    rotate(calc(-6deg - var(--fan-p) * 4.5deg));
+}
+
+.phone-frame--right {
+  transform: translate3d(
+      calc(var(--fan-p) * 14px),
+      calc(6px + var(--fan-p) * 14px),
+      0
+    )
+    rotate(calc(6deg + var(--fan-p) * 4.5deg));
+}
+
+.phone-frame--center:hover {
+  transform: translate3d(0, calc(var(--fan-p) * -18px - 6px), 0) scale(1.035);
+}
+
+.phone-frame--left:hover {
+  opacity: 0.96;
+  transform: translate3d(calc(var(--fan-p) * -14px - 6px), 0, 0) rotate(-3deg);
+}
+
+.phone-frame--right:hover {
+  opacity: 0.96;
+  transform: translate3d(calc(var(--fan-p) * 14px + 6px), 0, 0) rotate(3deg);
+}
+
+/* 6. Specular Cursor Spotlight Glow on Elevated Cards (Desktop hover) */
+@media (hover: hover) and (pointer: fine) {
+  .project-card,
+  .skill-group-card,
+  .pillar-card,
+  .education-card,
+  .resume-panel,
+  .about-profile-card {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .project-card::after,
+  .skill-group-card::after,
+  .pillar-card::after,
+  .education-card::after,
+  .resume-panel::after,
+  .about-profile-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(41, 151, 255, 0.11),
+      transparent 48%
+    );
+    transition: opacity 320ms var(--ease-apple);
+  }
+
+  .project-card:hover::after,
+  .skill-group-card:hover::after,
+  .pillar-card:hover::after,
+  .education-card:hover::after,
+  .resume-panel:hover::after,
+  .about-profile-card:hover::after {
+    opacity: 1;
+  }
+
+  .project-card > *,
+  .skill-group-card > *,
+  .pillar-card > *,
+  .education-card > *,
+  .resume-panel > *,
+  .about-profile-card > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* 7. Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar,
+  .ambient-orb--one,
+  .ambient-orb--two,
+  .ambient-orb--three,
+  .hero-content,
+  .hero-portrait-wrap,
+  .scroll-cue,
+  .scroll-cue-btn svg {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .reveal,
+  .reveal--slide-left,
+  .reveal--slide-right,
+  .reveal--scale-in,
+  .reveal--clip,
+  .reveal--clip > *,
+  .reveal--divider,
+  .stagger-grid > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
