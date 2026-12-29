@@ -119,18 +119,12 @@ y -= 8;
 
 // Technical Skills
 sectionHeading('Technical Skills');
-drawText('Languages:', marginL, y, 'F2', 9.1, '0.08 0.09 0.12');
-drawText('Python, C++, TypeScript, JavaScript, HTML, CSS', marginL + 118, y, 'F1', 9.1, '0.22 0.24 0.28');
-y -= 12.8;
-drawText('Frontend & UI:', marginL, y, 'F2', 9.1, '0.08 0.09 0.12');
-drawText('React, Vite, Tailwind CSS, Framer Motion, Recharts, React Router', marginL + 118, y, 'F1', 9.1, '0.22 0.24 0.28');
-y -= 12.8;
-drawText('Backend & PWA:', marginL, y, 'F2', 9.1, '0.08 0.09 0.12');
-drawText('Supabase (Auth, Edge Functions), PostgreSQL (RLS), Zod, jsPDF, PWA / Service Worker', marginL + 118, y, 'F1', 9.1, '0.22 0.24 0.28');
-y -= 12.8;
-drawText('Tools & Testing:', marginL, y, 'F2', 9.1, '0.08 0.09 0.12');
-drawText('GitHub, VS Code, Vercel, Vitest', marginL + 118, y, 'F1', 9.1, '0.22 0.24 0.28');
-y -= 8;
+drawText('Languages:', marginL, y, 'F2', 9.2, '0.08 0.09 0.12');
+drawText('Python, C++', marginL + 118, y, 'F1', 9.2, '0.22 0.24 0.28');
+y -= 13.5;
+drawText('Tools & Deploy:', marginL, y, 'F2', 9.2, '0.08 0.09 0.12');
+drawText('GitHub, VS Code, Vercel, Vitest', marginL + 118, y, 'F1', 9.2, '0.22 0.24 0.28');
+y -= 10;
 
 // Projects
 sectionHeading('Projects');
@@ -140,12 +134,11 @@ drawText('Personal Project', rightX - 74, y, 'F1', 8.8, '0.35 0.37 0.42');
 y -= 12.5;
 drawText('Live Demo: https://expenso-ai-eight.vercel.app  |  GitHub: github.com/codebyvishnu24/EXPENSO.AI', marginL, y, 'F1', 8.3, '0.10 0.42 0.78');
 y -= 12.5;
-bullet('Built Dashboard & Analytics with 5 live KPI cards, 6 Recharts visualizations, timeframe filters, Month A vs B comparison, and 25%+ anomaly detection.');
-bullet('Implemented INR income/expense ledger with Zod validation, keyword-based auto-category suggestions, search, filters, and sorting.');
-bullet('Added monthly & category budgets with 75%/90%/100%+ alerts, PostgreSQL unique constraints, and Row-Level Security (RLS) across 5 tables.');
-bullet('Deployed JWT-protected Supabase Edge Function AI Financial Assistant (Gemini / OpenAI) over server-verified financial context.');
-bullet('Shipped CSV (UTF-8 BOM) & jsPDF PDF exports, installable PWA with offline sync queue, and 14/14 passing Vitest tests.');
-y -= 6;
+bullet('Live INR cashflow dashboard with 5 KPI cards and interactive Recharts analytics.');
+bullet('Expense & income ledger with smart category suggestions, search, filters, and sorting.');
+bullet('Monthly & category budgets with threshold alerts plus CSV and PDF report exports.');
+bullet('AI Financial Assistant (Gemini / OpenAI) secured by Supabase Auth, RLS & installable PWA support.');
+y -= 8;
 
 drawText('AI STUDY AGENT  -  AI-Based Study Assistant (Study Buddy AI)', marginL, y, 'F2', 9.9, '0.08 0.09 0.12');
 drawText('Team Project  |  UI/UX Designer', rightX - 135, y, 'F1', 8.8, '0.35 0.37 0.42');
@@ -154,9 +147,10 @@ drawText('Live Demo: https://ai.studio/apps/0869b2ca-8b17-4b98-abfc-df453e4c5521
 y -= 11;
 drawText('GitHub: https://github.com/samdani2007/study-buddy-ai', marginL, y, 'F1', 8.3, '0.10 0.42 0.78');
 y -= 12.5;
-bullet('Collaborative team project designed to support student learning through an AI-based assistant.');
-bullet('Role: UI/UX Designer focused on user experience flows, clean interface design, and visual clarity.');
-bullet('Continuously refining interaction states based on team feedback.');
+bullet('Focused student chat workspace with PDF/image attachments and quick study triggers.');
+bullet('Built-in tools to summarize PDFs, generate quizzes, and create revision flashcards.');
+bullet('Clean glassmorphic navigation drawer organizing study materials, tools, and progress.');
+bullet('Collaborative team project designed for calm, low-distraction student UI/UX.');
 y -= 7;
 
 // Soft Skills

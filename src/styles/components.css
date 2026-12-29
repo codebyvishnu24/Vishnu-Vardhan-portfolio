@@ -650,6 +650,10 @@
   color: var(--text-secondary);
 }
 
+.skill-group-card:first-child .skill-items-grid {
+  grid-template-columns: 1fr;
+}
+
 .skill-items-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

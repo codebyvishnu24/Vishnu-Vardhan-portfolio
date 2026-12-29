@@ -71,7 +71,7 @@ export const portfolioData = {
       {
         title: 'Software Development',
         description:
-          'Writing clean, maintainable code in Python, C++, JavaScript, and HTML with version control on GitHub.',
+          'Writing clean, maintainable code in Python and C++ with version control on GitHub.',
         icon: 'Code2',
       },
       {
@@ -85,50 +85,21 @@ export const portfolioData = {
 
   /**
    * Technical Skills:
-   * Strictly factual — core fundamentals plus technologies actually used in
-   * EXPENSO.AI (verified from package.json, supabase/, and public/).
-   * No invented skill levels, percentages, or certifications.
+   * Kept strictly honest — only Python & C++ for languages and the core
+   * tools actually used to build, test, and deploy projects.
    */
   skills: {
     eyebrow: 'Technical Skills',
-    title: 'Languages, frameworks & tools I use.',
+    title: 'Core languages & tools I use.',
     subtitle:
-      'Grounded in coursework and technologies actually shipped in my projects—no inflated ratings or fake badges.',
+      'Focused on the programming languages I know and the tools I use to build and ship projects.',
     groups: [
       {
         category: 'Languages',
-        description: 'Core languages used for coursework, problem solving, and full-stack web code.',
+        description: 'Core programming languages used for coursework, problem solving, and logic.',
         items: [
           { name: 'Python', note: 'Scripting, logic & AI/ML foundations', icon: 'Terminal' },
           { name: 'C++', note: 'Core programming & algorithmic thinking', icon: 'Braces' },
-          { name: 'TypeScript', note: 'Type-safe frontend & app logic (EXPENSO AI)', icon: 'FileCode2' },
-          { name: 'JavaScript', note: 'Interactive web applications & UI state', icon: 'Code2' },
-          { name: 'HTML', note: 'Semantic structure & accessible markup', icon: 'Globe' },
-          { name: 'CSS', note: 'Responsive layouts, dark themes & animations', icon: 'Palette' },
-        ],
-      },
-      {
-        category: 'Frontend & Libraries',
-        description: 'Modern UI frameworks and visualization libraries powering my web projects.',
-        items: [
-          { name: 'React', note: 'Component architecture, hooks & context', icon: 'Layers' },
-          { name: 'Vite', note: 'Fast dev server & optimized builds', icon: 'Zap' },
-          { name: 'Tailwind CSS', note: 'Utility-first styling & design tokens', icon: 'Palette' },
-          { name: 'Framer Motion', note: 'Smooth transitions & reduced-motion support', icon: 'Sparkles' },
-          { name: 'Recharts', note: 'Interactive area, bar & donut charts', icon: 'BarChart3' },
-          { name: 'React Router', note: 'Client-side routing & protected routes', icon: 'Route' },
-        ],
-      },
-      {
-        category: 'Backend, Data & PWA',
-        description: 'Cloud backend, validation, reporting, and offline capabilities in EXPENSO AI.',
-        items: [
-          { name: 'Supabase', note: 'Auth, database & JWT-guarded Edge Functions', icon: 'Database' },
-          { name: 'PostgreSQL', note: 'Schema migrations, constraints & RLS policies', icon: 'ShieldCheck' },
-          { name: 'Zod', note: 'Runtime schema & form input validation', icon: 'CheckCircle2' },
-          { name: 'jsPDF', note: 'Formatted PDF & CSV report exports', icon: 'FileText' },
-          { name: 'PWA / Service Worker', note: 'Web manifest, offline fallback & sync queue', icon: 'WifiOff' },
-          { name: 'Gemini / OpenAI APIs', note: 'Server-side AI assistant integration', icon: 'Cpu' },
         ],
       },
       {
@@ -155,7 +126,7 @@ export const portfolioData = {
     eyebrow: 'Selected Work',
     title: 'Projects built with intent.',
     subtitle:
-      'Every feature is labeled honestly—separating what is implemented from what is still actively in development.',
+      'Key highlights and live deployments across personal and collaborative student projects.',
     items: [
       {
         id: 'expenso-ai',
@@ -202,16 +173,11 @@ export const portfolioData = {
         ],
         summary:
           'A full-stack, installable PWA expense tracker built with React, TypeScript, Tailwind CSS, and Supabase. Combines real-time INR (₹) cashflow analytics, smart transaction management, budgets, PDF/CSV reports, and a JWT-protected AI Financial Assistant.',
-        implementedFeatures: [
-          'Dashboard & Analytics: 5 live KPI cards, 6 Recharts visualizations, timeframe & custom date filters, Month A vs B comparison, and 25%+ anomaly detection',
-          'Transactions: Income/expense ledger in INR (₹) with Zod validation, keyword-based auto-category suggestions, search, filters, and sorting',
-          'Budgets & Alerts: Monthly overall & per-category limits with 75% / 90% / 100%+ threshold alerts and PostgreSQL duplicate prevention',
-          'AI Financial Assistant: Deployed Supabase Edge Function with JWT guard calling Gemini or OpenAI over server-verified financial context',
-          'Auth, Security & Reports: Supabase Auth with PostgreSQL Row-Level Security (RLS) on 5 tables, plus UTF-8 BOM CSV & jsPDF report exports',
-          'Installable PWA & Tests: Web manifest, service worker, offline fallback, user-scoped offline sync queue, and 14/14 passing Vitest tests',
-        ],
-        inDevelopmentFeatures: [
-          'Ongoing multi-account end-to-end verification of live authenticated AI chat & RLS isolation',
+        features: [
+          'Live INR (₹) cashflow dashboard with 5 KPI cards and interactive Recharts analytics',
+          'Expense & income ledger with smart category suggestions, search, filters, and sorting',
+          'Monthly & category budgets with threshold alerts plus CSV and PDF report exports',
+          'AI Financial Assistant powered by Gemini / OpenAI behind Supabase Auth, RLS & installable PWA support',
         ],
         tags: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Recharts', 'PWA'],
         // Replace empty strings with your actual repository and deployed demo URLs:
@@ -257,14 +223,11 @@ export const portfolioData = {
         ],
         summary:
           'A collaborative team project creating an AI-based study assistant aimed at supporting student learning. My contribution centered on user experience, interface design, and keeping study workflows calm and approachable.',
-        implementedFeatures: [
-          'User experience flows tailored for focused student study sessions',
-          'Clean interface layout designed for readability and low distraction',
-          'Consistent visual hierarchy for navigating learning support features',
-        ],
-        inDevelopmentFeatures: [
-          'Ongoing design refinements based on team feedback',
-          'Expanded interactive study-flow states',
+        features: [
+          'Focused student chat workspace with PDF/image attachments and quick study triggers',
+          'Built-in tools to summarize PDFs, generate quizzes, and create revision flashcards',
+          'Clean glassmorphic navigation drawer organizing study materials, tools, and progress',
+          'Collaborative team project designed for calm, low-distraction student UI/UX',
         ],
         tags: ['UI/UX Design', 'Team Project', 'Student Learning', 'Interface Design'],
         // Replace empty strings with your actual repository, design file, or demo URLs:

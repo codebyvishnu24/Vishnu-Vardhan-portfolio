@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Clock3, ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github, Sparkles } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { ProjectShowcaseVisual } from './ProjectShowcaseVisual';
 import { ProjectScreenshotShowcase } from './ProjectScreenshotShowcase';
@@ -42,30 +42,16 @@ function ProjectCard({ project, delay, variant }) {
 
         <div className="project-features">
           <div>
-            <p className="feature-group-label feature-group-label--green">
-              <CheckCircle2 size={13} aria-hidden="true" />
-              <span>Implemented / Core Focus</span>
+            <p className="feature-group-label">
+              <Sparkles size={13} aria-hidden="true" />
+              <span>Key Features</span>
             </p>
             <ul className="feature-list">
-              {project.implementedFeatures.map((feature) => (
+              {(project.features || []).map((feature) => (
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
           </div>
-
-          {project.inDevelopmentFeatures?.length > 0 && (
-            <div>
-              <p className="feature-group-label feature-group-label--amber">
-                <Clock3 size={13} aria-hidden="true" />
-                <span>In Development</span>
-              </p>
-              <ul className="feature-list">
-                {project.inDevelopmentFeatures.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
 
         <div className="project-tags" aria-label="Project focus tags">
