@@ -25,7 +25,7 @@ export const portfolioData = {
     headline: 'AI/ML Student | Aspiring AI Engineer | Building Intelligent Applications',
     degree: 'B.Tech CSE – Artificial Intelligence and Machine Learning',
     shortIntro:
-      'Second-year B.Tech Computer Science and Engineering (AI & ML) student at Vels University, Chennai, focused on building practical software, thoughtful interfaces, and foundational AI-driven applications.',
+      'Building practical AI-driven applications and clean, thoughtful interfaces while studying AI & ML in Chennai.',
     availabilityText: 'Open to Internships & Collaborations',
     location: 'Chennai, India',
     email: 'vishnu24prabhu@gmail.com',
@@ -57,9 +57,8 @@ export const portfolioData = {
     eyebrow: 'About Me',
     title: 'Building a strong foundation at the intersection of AI, code, and design.',
     paragraphs: [
-      'I am a second-year B.Tech student specializing in Computer Science and Engineering – Artificial Intelligence & Machine Learning at Vels University, Chennai. My focus is on strengthening core programming fundamentals while exploring how intelligent systems can solve everyday problems.',
-      'I enjoy working on practical applications—from organizing data and writing clean logic to designing interfaces that feel clear and effortless to use. As a developing engineer, I value steady learning, honest engineering trade-offs, and shipping well-structured work over shortcuts.',
-      'My long-term goal is to grow into an AI/ML Engineer and Software Developer capable of contributing across both intelligent backend systems and polished user-facing products.',
+      'I am a second-year B.Tech student specializing in AI & ML at Vels University, Chennai. My focus is on strengthening programming fundamentals in Python and C++ while exploring how intelligent systems solve everyday problems.',
+      'I enjoy taking ideas from clean logic to interfaces that feel clear and effortless to use—valuing steady learning, honest engineering trade-offs, and shipping well-structured work toward a career as an AI/ML Engineer and Software Developer.',
     ],
     focusAreas: [
       {

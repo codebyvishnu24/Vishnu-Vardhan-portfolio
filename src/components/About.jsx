@@ -119,7 +119,6 @@ export function About() {
                   </button>
                 )}
               </div>
-              <p className="about-profile-headline">{profile.headline}</p>
               <p className="about-profile-edu">
                 <GraduationCap size={15} aria-hidden="true" />
                 <span>
@@ -188,8 +187,7 @@ export function About() {
 
         <div className="about-layout">
           <Reveal variant="slide-left" delay={80} className="about-copy">
-            <p>{profile.bio}</p>
-            {about.paragraphs.slice(1).map((paragraph, index) => (
+            {about.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </Reveal>
